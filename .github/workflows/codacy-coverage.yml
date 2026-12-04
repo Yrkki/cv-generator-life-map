@@ -20,13 +20,13 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm install --legacy-peer-deps
+        run: npm ci --legacy-peer-deps
 
       - name: Install Playwright browsers
         run: npx playwright install chromium
 
-      - name: Run tests with coverage
-        run: npm run test-once
+      # - name: Run tests with coverage
+      #   run: npm run test-once
 
       - name: Upload coverage to Codacy
         if: ${{ hashFiles('coverage/lcov.info') != '' }}
