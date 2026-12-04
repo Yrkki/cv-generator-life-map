@@ -54,5 +54,12 @@ newrelic_agent.log
 /.nx
 
 
+# Codacy
+.codacy-coverage
+/generated/
+
 #Ignore vscode AI rules
 .github\instructions\codacy.instructions.md
+
+# Ignore local agent task artifacts
+.agents/
