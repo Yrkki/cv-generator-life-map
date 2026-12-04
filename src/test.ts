@@ -56,14 +56,16 @@ try {
   if (p) {
     p._test_plotCalled = false;
     const orig = p.newPlot;
-    p.newPlot = (...args: Parameters<typeof p.newPlot>) => {
+    // Cast needed: TypeScript cannot verify a rest-parameter wrapper satisfies
+    // an overloaded function type, but the runtime behaviour is identical.
+    p.newPlot = ((...args: Parameters<typeof orig>) => {
       try {
         p._test_plotCalled = true;
       } catch (instrumentError) {
         console.warn('[tests] Failed to set _test_plotCalled:', instrumentError);
       }
       return orig.apply(p, args);
-    };
+    }) as typeof orig;
   }
 } catch {
   // ignore instrumentation errors
