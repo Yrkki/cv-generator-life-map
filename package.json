@@ -175,8 +175,8 @@
     "@types/node": "26.6.11",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
-    "@vitest/browser-playwright": "^4.1.12",
-    "@vitest/coverage-istanbul": "^4.1.12",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-istanbul": "^5.1.2",
     "angular-eslint": "22.8.0",
     "auto-changelog": "2.7.0",
     "codecov": "^3.8.3",
@@ -184,7 +184,7 @@
     "coveralls": "3.1.1",
     "enhanced-resolve": "5.27.2",
     "eslint": "^10.16.0",
-    "eslint-plugin-jsdoc": "65.7.0",
+    "eslint-plugin-jsdoc": "65.7.1",
     "eslint-plugin-prefer-arrow-functions": "^3.10.2",
     "figlet": "^1.13.0",
     "figlet-cli": "^0.3.0",
@@ -197,7 +197,7 @@
     "ts-node": "10.9.2",
     "typescript": "^6.0.3",
     "typescript-eslint": "8.74.0",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=26.0.0 <27",
