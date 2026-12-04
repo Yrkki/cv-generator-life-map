@@ -107,7 +107,7 @@
             ],
             "buildTarget": "::development",
             "runner": "vitest",
-            "runnerConfig": "vitest.config.ts",
+            "runnerConfig": "vitest.config.mjs",
             "coverageReporters": [
               "html",
               "lcov",
