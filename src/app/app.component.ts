@@ -1,6 +1,6 @@
 
 import { Component, AfterViewInit, HostListener, ViewChild, ElementRef } from '@angular/core';
-import type { Layout, PlotData } from 'plotly.js';
+import type { Layout, Data, ChoroplethData } from 'plotly.js';
 
 type PlotlyInstance = typeof import('plotly.js') & Record<string, unknown>;
 
@@ -56,6 +56,7 @@ export class AppComponent implements AfterViewInit {
         coastlinecolor: 'rgba(0,0,0,0.2)',
         showframe: true,
         framecolor: 'rgba(0,0,0,0.2)',
+        fitbounds: false,
       },
       paper_bgcolor: 'rgba(0,0,0,0)',
       plot_bgcolor: 'rgba(0,0,0,0)',
@@ -103,7 +104,7 @@ export class AppComponent implements AfterViewInit {
 
     const data = this.getData(rows);
     const layout = this.layout as Partial<Layout>;
-    await (plotly.newPlot ?? plotly.react)(this.map.nativeElement, data, layout, { showLink: false });
+    await (plotly.newPlot ?? plotly.react)(this.map.nativeElement, data as Data[], layout);
   }
 
   protected hasDocument(): boolean { return typeof document !== 'undefined'; }
@@ -138,10 +139,10 @@ export class AppComponent implements AfterViewInit {
     }
   }
 
-  private getData(rows: Countries): Partial<PlotData>[] {
+  private getData(rows: Countries): Partial<ChoroplethData>[] {
     const unpack = (records: Countries, key: keyof Country) => records.map((row) => row[key]);
 
-    const data: Partial<PlotData>[] = [{
+    const data: Partial<ChoroplethData>[] = [{
       type: 'choropleth',
       locationmode: 'ISO-3',
       locations: unpack(rows, 'ISO3'),
@@ -163,8 +164,7 @@ export class AppComponent implements AfterViewInit {
           color: 'rgba(0,0,0,0.5)',
           width: 1
         }
-      },
-      opacity: 1
+      }
     }];
 
     return data;
