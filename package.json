@@ -143,7 +143,7 @@
     "@tailorbrands/node-exporter-prometheus": "2.0.7",
     "compression": "1.8.2",
     "express": "5.3.0",
-    "newrelic": "^14.14.0",
+    "newrelic": "^14.15.0",
     "npm-run-all": "^4.1.5",
     "plotly.js": "^4.3.1",
     "rxjs": "^7.8.2",
@@ -173,8 +173,8 @@
     "@semantic-release/release-notes-generator": "^15.0.1",
     "@szmarczak/http-timer": "5.0.1",
     "@types/node": "26.6.12",
-    "@typescript-eslint/eslint-plugin": "^8.75.0",
-    "@typescript-eslint/parser": "^8.75.0",
+    "@typescript-eslint/eslint-plugin": "^8.76.0",
+    "@typescript-eslint/parser": "^8.76.0",
     "@vitest/browser-playwright": "^5.1.2",
     "@vitest/coverage-istanbul": "^5.1.2",
     "angular-eslint": "22.8.0",
@@ -196,7 +196,7 @@
     "semantic-release": "^26.0.2",
     "ts-node": "10.9.2",
     "typescript": "^6.0.3",
-    "typescript-eslint": "8.75.0",
+    "typescript-eslint": "8.76.0",
     "vitest": "^5.1.2"
   },
   "engines": {
